@@ -1,0 +1,10 @@
+---
+layout: post
+title:  "Flusion: Integrating multiple data sources for accurate influenza predictions"
+date:   2025-03-01 22:21:59 +00:00
+image: /images/flusion.jpg
+categories: research
+authors: "Evan L Ray, <strong>Yijin Wang</strong>, Russell D Wolfinger, Nicholas G Reich"
+venue: "Epidemics"
+paper: https://doi.org/10.1016/j.epidem.2024.100810
+---
