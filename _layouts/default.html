@@ -72,9 +72,24 @@
               <p>
               Currently, I'm working on Functional Data Analysis and Causal Inference. My previous work at <a href="https://reichlab.io">Reich Lab</a> focused on developing tools to make real-time infectious disease forecasts.
               </p>
+              <div id="chatbot-card">
+                <p>
+                  My work spans several projects. You can browse the publications below, or ask the research assistant to explain topics or summarize papers.
+                  You can ask up to 3 questions per visit.
+                </p>
+
+                <input id="question" type="text"
+                      placeholder="Ask about my research...">
+
+                <button type="button" onclick="askQuestion()">Ask</button>
+
+                <div id="answer"></div>
+
+            </div>
             </td>
           </tr>
         </table>
+
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
 
           {% for post in site.posts %}
@@ -252,6 +267,95 @@
       </td>
     </tr>
   </table>
+  <script>
+    // Limit per browser tab/session
+    const MAX_QUESTIONS = 3;
+    const STORAGE_KEY = "research_chat_questions_used";
+
+    /**
+     * Get how many questions have already been used in this browser tab session.
+     * If nothing is stored yet, start at 0.
+     */
+    function getQuestionCount() {
+      const value = sessionStorage.getItem(STORAGE_KEY);
+      return value ? parseInt(value, 10) : 0;
+    }
+
+    /**
+     * Save the updated question count for this browser tab session.
+     */
+    function setQuestionCount(count) {
+      sessionStorage.setItem(STORAGE_KEY, String(count));
+    }
+
+    /**
+     * Helper to calculate remaining questions.
+     */
+    function getQuestionsRemaining() {
+      return Math.max(0, MAX_QUESTIONS - getQuestionCount());
+    }
+
+    async function askQuestion() {
+      const answerBox = document.getElementById("answer");
+      const questionInput = document.getElementById("question");
+      const q = questionInput.value.trim();
+
+      // Do not send empty questions
+      if (!q) {
+        answerBox.innerHTML = "Please enter a question.";
+        return;
+      }
+
+      // Frontend limit for this visit/tab session
+      const questionCount = getQuestionCount();
+      if (questionCount >= MAX_QUESTIONS) {
+        answerBox.innerHTML = "You have reached the 3 question limit for this visit. The assistant needs a short break, please feel free to browse the research below.";
+        return;
+      }
+
+      try {
+        answerBox.innerHTML = "Loading...";
+
+        const res = await fetch("https://my-page-chatbot.vercel.app/chat", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ question: q })
+        });
+
+        const text = await res.text();
+        console.log("status:", res.status);
+        console.log("raw response:", text);
+
+        const data = JSON.parse(text);
+
+        if (!res.ok) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+        
+        // Count only successful requests as one used question
+        const newCount = questionCount + 1;
+        setQuestionCount(newCount);
+
+        // Build the HTML output
+        let html = "<b>Answer:</b><br>" + data.answer;
+
+        if (typeof data.questions_remaining !== "undefined") {
+          html += "<br><br><b>Questions remaining:</b> " + data.questions_remaining;
+        }
+
+        answerBox.innerHTML = html;
+
+        // Optional: clear the input after a successful request
+        questionInput.value = "";
+
+      } catch (err) {
+        console.error(err);
+        answerBox.innerHTML = "Error: " + err.message;
+      }
+    }
+  </script>
 </body>
 
 </html>

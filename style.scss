@@ -100,6 +100,42 @@ span.highlight {
   background-color: #ffffd0;
 }
 
+/* Chatbot styles */
+
+#chatbot-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  background: #fafafa;
+  margin-top: 20px;
+}
+
+#chatbot-card input {
+  width: 70%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+#chatbot-card button {
+  padding: 10px 14px;
+  border: 1px solid #999;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+}
+
+#chatbot-card button:hover {
+  background: #f0f0f0;
+}
+
+#answer {
+  margin-top: 15px;
+  padding: 10px;
+  font-size: 16px;
+}
+
 // Settled on moving the import of syntax highlighting to the bottom of the CSS
 // ... Otherwise it really bloats up the top of the CSS file and makes it difficult to find the start
 //@import "highlights";
