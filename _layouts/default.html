@@ -267,6 +267,7 @@
       </td>
     </tr>
   </table>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script>
     // Limit per browser tab/session
     const MAX_QUESTIONS = 3;
@@ -339,7 +340,7 @@
         setQuestionCount(newCount);
 
         // Build the HTML output
-        let html = "<b>Answer:</b><br>" + data.answer;
+        let html = "<b>Answer:</b><br>" + marked.parse(data.answer);
 
         if (typeof data.questions_remaining !== "undefined") {
           html += "<br><br><b>Questions remaining:</b> " + data.questions_remaining;
