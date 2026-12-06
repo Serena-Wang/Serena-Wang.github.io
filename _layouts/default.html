@@ -35,155 +35,136 @@
     }
   </script>
 
-  <table style="width:100%;max-width:1000px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-    <tr style="padding:0px">
-      <td style="padding:0px">
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-          <tr style="padding:0px">
-            <td style="padding:2.5%;width:60%;vertical-align:middle">
-              <h1>
-                Yijin (Serena) Wang
-              </h1>
-              <p>Hi! I'm a PhD candidate in the <a href="https://www.publichealth.columbia.edu/academics/departments/biostatistics">Department of Biostatistics</a> at Columbia University. My research focuses on developing statistical methods for analyzing complex, high-dimensional data, particularly neuroimaging data, drawing on functional data analysis, invariance-based inference and causal inference. 
-              </p>
-              <p>  
-                More recently, I completed a Data Innovation internship at <a href = 'https://www.gene.com'> Genentech </a>, where I worked on Prior-Data Fitted Networks (PFNs).
-              </p>
-              <p>
-                Prior to joining Columbia, I earned my BA from <a href="https://www.mtholyoke.edu">Mount Holyoke College</a>, where I double majored in Computer Science and Statistics. From 2020 to 2022 summer, I was a research fellow working with <a href="https://www.umass.edu/public-health-sciences/about/directory/evan-l-ray">Prof. Evan Ray</a> and <a href="https://www.umass.edu/public-health-sciences/about/directory/nicholas-reich">Prof. Nick Reich</a> in the <a href="https://covid19forecasthub.org">COVID-19 Forecast Hub</a>. I was also the lead developer of utility packages that are widely used in projects within the COVID-19 US Forecast Hub and <a href="https://covid19forecasthub.eu/index.html">the European Forecast Hub</a>.
-              </p>
-              <p style="text-align:center">
-                <a href='#' onclick='showEmail()' id='emailHolder'> Click to Reveal Email </a> &nbsp;/&nbsp;
-                <a href="https://github.com/Serena-Wang">GitHub</a> &nbsp;/&nbsp;
-                <a href="https://scholar.google.com/citations?user=88GylrsAAAAJ&hl=en&oi=ao">Google Scholar</a> &nbsp;/&nbsp;
-                <a href="https://www.linkedin.com/in/syjwang/"> LinkedIn </a>
-              </p>
-            </td>
-            <td style="padding:2.5%;width:40%;max-width:40%">
-              <img style="width:80%;max-width:80%" alt="profile photo" src="images/avatar.JPG">
-            </td>
-          </tr>
-        </table>
-        <!-- RESEARCH POSTS-->
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-          <tr>
-            <td style="padding:2.5%;width:100%;vertical-align:middle">
-              <h2>Research</h2>
-              <div id="chatbot-card">
-                <p>
-                  My work spans several projects. You can browse the publications below, or ask the research assistant to explain topics or summarize papers.
-                  You can ask up to 3 questions per visit.
-                </p>
+  <main class="page">
+    <!-- BIO -->
+    <section class="bio">
+      <div class="bio-text">
+        <h1 class="name">Yijin (Serena) Wang</h1>
+        <p>Hi! I'm a PhD candidate in the <a href="https://www.publichealth.columbia.edu/academics/departments/biostatistics">Department of Biostatistics</a> at Columbia University. My research focuses on developing statistical methods for analyzing complex, high-dimensional data, particularly neuroimaging data, drawing on functional data analysis, invariance-based inference and causal inference.
+        </p>
+        <p>
+          More recently, I completed a Data Innovation internship at <a href = 'https://www.gene.com'> Genentech </a>, where I worked on Prior-Data Fitted Networks (PFNs).
+        </p>
+        <p>
+          Prior to joining Columbia, I earned my BA from <a href="https://www.mtholyoke.edu">Mount Holyoke College</a>, where I double majored in Computer Science and Statistics. From 2020 to 2022 summer, I was a research fellow working with <a href="https://www.umass.edu/public-health-sciences/about/directory/evan-l-ray">Prof. Evan Ray</a> and <a href="https://www.umass.edu/public-health-sciences/about/directory/nicholas-reich">Prof. Nick Reich</a> in the <a href="https://covid19forecasthub.org">COVID-19 Forecast Hub</a>. I was also the lead developer of utility packages that are widely used in projects within the COVID-19 US Forecast Hub and <a href="https://covid19forecasthub.eu/index.html">the European Forecast Hub</a>.
+        </p>
+        <p class="bio-links">
+          <a href='#' onclick='showEmail(); return false;' id='emailHolder'> Click to Reveal Email </a> &nbsp;/&nbsp;
+          <a href="https://github.com/Serena-Wang">GitHub</a> &nbsp;/&nbsp;
+          <a href="https://scholar.google.com/citations?user=88GylrsAAAAJ&hl=en&oi=ao">Google Scholar</a> &nbsp;/&nbsp;
+          <a href="https://www.linkedin.com/in/syjwang/"> LinkedIn </a>
+        </p>
+      </div>
+      <div class="bio-photo">
+        <img alt="profile photo" src="images/avatar.JPG">
+      </div>
+    </section>
 
-                <input id="question" type="text"
-                      placeholder="Ask about my research...">
+    <!-- RESEARCH POSTS-->
+    <section class="section-heading">
+      <h2>Research</h2>
+      <div id="chatbot-card">
+        <p>
+          My work spans several projects. You can browse the publications below, or ask the research assistant to explain topics or summarize papers.
+          You can ask up to 3 questions per visit.
+        </p>
+        <div class="chatbot-row">
+          <input id="question" type="text"
+                 placeholder="Ask about my research..."
+                 onkeydown="if (event.key === 'Enter') askQuestion()">
+          <button type="button" onclick="askQuestion()">Ask</button>
+        </div>
+        <div id="answer"></div>
+      </div>
+    </section>
 
-                <button type="button" onclick="askQuestion()">Ask</button>
-
-                <div id="answer"></div>
-
-            </div>
-            </td>
-          </tr>
-        </table>
-
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-
-          {% for post in site.posts %}
-          {% for cat in post.categories %}
-          {% if cat == 'research' %}
-          <tr>
-            <td style="padding:2.5%;width:35%;vertical-align:middle;min-width:120px">
-              <img src="{{post.image}}" alt="project image" style="width:auto; height:auto; max-width:100%;" />
-            </td>
-            <td style="padding:2.5%;width:75%;vertical-align:middle">
-              <h3>{{post.title}}</h3>
-              <br>
-              {{post.authors}}
-
-              <br>
-              <em>{{post.venue}}</em>, {{ post.date | date: "%Y" }}
-              <br>
-              {% if post.paper %}
-              <a href="{{post.paper}}">paper</a> /
-              {% endif %}
-              {% if post.video %}
-              <a href="{{post.video}}">video</a> /
-              {% endif %}
-              {% if post.code %}
-              <a href="{{post.code}}">code</a> /
-              {% endif %}
-              {% if post.poster %}
-              <a href="{{post.poster}}">poster</a> /
-              {% endif %}
-              {% if post.website %}
-              <a href="{{post.website}}">website</a> /
-              {% endif %}
-              {% if post.slides %}
-              <a href="{{post.slides}}">slides</a> /
-              {% endif %}
-              <p></p>
-              {{ post.excerpt }}
-            </td>
-          </tr>
+    <section class="papers">
+      {% for post in site.posts %}
+      {% for cat in post.categories %}
+      {% if cat == 'research' %}
+      <div class="paper">
+        <div class="paper-media">
+          <img src="{{post.image}}" alt="project image" />
+        </div>
+        <div class="paper-info">
+          <h3>{{post.title}}</h3>
+          <br>
+          {{post.authors}}
+          <br>
+          <em>{{post.venue}}</em>, {{ post.date | date: "%Y" }}
+          <br>
+          {% if post.paper %}
+          <a href="{{post.paper}}">paper</a> /
           {% endif %}
-          {% endfor %}
-          {% endfor %}
-        </table>
-        <br>
-        <br>
-        <br>
-        <!-- Software POSTS-->
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-          <tr>
-            <td style="padding:2.5%;width:100%;vertical-align:middle">
-              <h2>Software Packages</h2>
-              <p>Besides my research, I also collaborated on software for processing and analyzing data in COVID-19 Forecast Hub.
-              </p>
-            </td>
-          </tr>
-        </table>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-
-          {% for post in site.posts %}
-          {% for cat in post.categories %}
-          {% if cat == 'software' %}
-          <tr>
-            <td style="padding:2.5%;width:35%;vertical-align:middle;min-width:120px">
-              <img src="{{post.image}}" alt="project image" style="width:auto; height:auto; max-width:100%;" />
-            </td>
-            <td style="padding:2.5%;width:75%;vertical-align:middle">
-              <h3>{{post.title}}</h3>
-              <br>
-              {{post.subtitle}}
-              <br>
-              {{post.authors}}
-              <br>
-              <em>{{ post.date | date: "%Y" }}</em>
-              <br>
-              {% if post.website %}
-              <a href="{{post.website}}">website</a> /
-              {% endif %}
-              {% if post.code %}
-              <a href="{{post.code}}">code</a> /
-              {% endif %}
-              {% if post.poster %}
-              <a href="{{post.poster}}">poster</a> /
-              {% endif %}
-              {% if post.slides %}
-              <a href="{{post.slides}}">slides</a> /
-              {% endif %}
-              <p></p>
-              {{ post.excerpt }}
-            </td>
-          </tr>
+          {% if post.video %}
+          <a href="{{post.video}}">video</a> /
           {% endif %}
-          {% endfor %}
-          {% endfor %}
-        </table>
-        <br>
-        <br>
-        <br>
+          {% if post.code %}
+          <a href="{{post.code}}">code</a> /
+          {% endif %}
+          {% if post.poster %}
+          <a href="{{post.poster}}">poster</a> /
+          {% endif %}
+          {% if post.website %}
+          <a href="{{post.website}}">website</a> /
+          {% endif %}
+          {% if post.slides %}
+          <a href="{{post.slides}}">slides</a> /
+          {% endif %}
+          <p></p>
+          {{ post.excerpt }}
+        </div>
+      </div>
+      {% endif %}
+      {% endfor %}
+      {% endfor %}
+    </section>
+
+    <!-- Software POSTS-->
+    <section class="section-heading">
+      <h2>Software Packages</h2>
+      <p>Besides my research, I also collaborated on software for processing and analyzing data in COVID-19 Forecast Hub.
+      </p>
+    </section>
+
+    <section class="papers">
+      {% for post in site.posts %}
+      {% for cat in post.categories %}
+      {% if cat == 'software' %}
+      <div class="paper">
+        <div class="paper-media">
+          <img src="{{post.image}}" alt="project image" />
+        </div>
+        <div class="paper-info">
+          <h3>{{post.title}}</h3>
+          <br>
+          {{post.subtitle}}
+          <br>
+          {{post.authors}}
+          <br>
+          <em>{{ post.date | date: "%Y" }}</em>
+          <br>
+          {% if post.website %}
+          <a href="{{post.website}}">website</a> /
+          {% endif %}
+          {% if post.code %}
+          <a href="{{post.code}}">code</a> /
+          {% endif %}
+          {% if post.poster %}
+          <a href="{{post.poster}}">poster</a> /
+          {% endif %}
+          {% if post.slides %}
+          <a href="{{post.slides}}">slides</a> /
+          {% endif %}
+          <p></p>
+          {{ post.excerpt }}
+        </div>
+      </div>
+      {% endif %}
+      {% endfor %}
+      {% endfor %}
+    </section>
+
         <!-- 
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
           <tr>
@@ -251,19 +232,12 @@
         </table>
         -->
 
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-          <tr>
-            <td style="padding:0px">
-              <br>
-              <p style="text-align:center;font-size:small;">
-                Design and source code from <a href="https://leonidk.com/">Leonid Keselman's</a> <a href="https://github.com/leonidk/new_website">Jekyll fork</a> of <a style="font-size:small;" href="https://jonbarron.info">Jon Barron's website</a>
-              </p>
-            </td>
-          </tr>
-        </table>
-      </td>
-    </tr>
-  </table>
+    <footer class="site-footer">
+      <p>
+        Design and source code from <a href="https://leonidk.com/">Leonid Keselman's</a> <a href="https://github.com/leonidk/new_website">Jekyll fork</a> of <a href="https://jonbarron.info">Jon Barron's website</a>
+      </p>
+    </footer>
+  </main>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script>
     // Limit per browser tab/session
